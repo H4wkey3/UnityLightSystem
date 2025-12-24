@@ -1,0 +1,80 @@
+import * as alt from 'alt-client';
+import { debug } from '../utils/logger.js';
+
+import { stageMachine } from '../Core/stageMachine.js';
+import { sirenController } from '../audio/sirenController.js';
+import { trafficAdvisorController } from '../ta/trafficAdvisorController.js';
+import { auxLightController } from '../aux/auxLightController.js';
+import { ULS_SIREN_MODES } from '../../shared/constants.js';
+
+class ULSKeybindController {
+    constructor() {
+        this._register();
+    }
+
+    _register() {
+        alt.on('keydown', (key) => this._onKeyDown(key));
+        alt.on('keyup', (key) => this._onKeyUp(key));
+        debug('ULS keybinds registered');
+    }
+
+    _onKeyDown(key) {
+        switch (key) {
+            // Stage up
+            case 107: // NUM +
+                stageMachine.nextStage();
+                break;
+
+            // Stage down
+            case 109: // NUM -
+                stageMachine.prevStage();
+                break;
+
+            // Sirene WAIL toggle
+            case 81: // Q
+                sirenController.setManual(ULS_SIREN_MODES.WAIL);
+                break;
+
+            // Yelp HOLD
+            case 69: // E
+                sirenController.setManual(ULS_SIREN_MODES.YELP);
+                break;
+
+            // Phaser toggle
+            case 82: // R
+                sirenController.setManual(ULS_SIREN_MODES.PHASER);
+                break;
+
+            // Rumbler toggle
+            case 71: // G
+                sirenController.toggleRumbler();
+                break;
+
+            // TA cycle
+            case 66: // B
+                trafficAdvisorController.cycleMode();
+                break;
+
+            // Takedown
+            case 76: // L
+                auxLightController.toggle('TAKEDOWN');
+                break;
+
+            // Scene
+            case 75: // K
+                auxLightController.toggle('SCENE');
+                break;
+        }
+    }
+
+    _onKeyUp(key) {
+        switch (key) {
+            // Yelp release → zurück zu Default (Stage)
+            case 69: // E
+                sirenController.clearManualOverride();
+                break;
+        }
+    }
+}
+
+export const keybindController = new ULSKeybindController();

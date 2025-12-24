@@ -1,0 +1,49 @@
+Wir ziehen das ULS-Clean durch – so wie man es bei echten Frameworks macht.
+
+🔹 Prefix
+
+Namespace: uls
+
+Logs: [ULS]
+
+Events: uls:*
+
+Klassen: ULSManager, ULSStageMachine, etc.
+
+///////////////
+
+unitylightsystem/
+│
+├─ resource.cfg
+│
+├─ client/
+│  ├─ index.js
+│  ├─ core/
+│  │  ├─ ulsManager.js
+│  │  ├─ stageMachine.js
+│  │  └─ patternRunner.js
+│  │
+│  ├─ input/
+│  │  └─ keybinds.js
+│  │
+│  ├─ utils/
+│  │  ├─ logger.js
+│  │  ├─ errors.js
+│  │  └─ helpers.js
+│  │
+│  └─ debug/
+│     └─ debugOverlay.js
+│
+├─ server/
+│  ├─ index.js
+│  ├─ core/
+│  │  └─ ulsSync.js
+│  │
+│  └─ utils/
+│     ├─ logger.js
+│     └─ errors.js
+│
+└─ shared/
+   ├─ events.js
+   ├─ constants.js
+   └─ types.js
